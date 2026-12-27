@@ -34,8 +34,8 @@ export const setupPoints = async (db, user) => {
             }
         } else {
             html = `
-                <h2>Points page under construction</h2>
-            `; 
+                <h2>Couldn't fetch your points</h2>
+            `;
         }
     }
     directoryContainer.innerHTML = html;
