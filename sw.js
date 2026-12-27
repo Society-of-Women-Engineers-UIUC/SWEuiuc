@@ -1,14 +1,14 @@
 const staticCacheName = 'site-static-v38';
 const dynamicCacheName = 'site-dynamic-v38';
 const assets = [
-    '',
-    'index.html',
-    'pages/fallback.html',
-    'js/app.js',
-    'js/script.js',
-    'css/styles.css',
-    'css/loginForm.css',
-    'img/icons/icon-48x48.png',
+    './',
+    './index.html',
+    './pages/fallback.html',
+    './js/app.js',
+    './js/script.js',
+    './css/styles.css',
+    './css/loginForm.css',
+    './img/icons/icon-48x48.png',
     'https://kit.fontawesome.com/e72ace8b45.js',
     'https://ka-f.fontawesome.com'
 ];
