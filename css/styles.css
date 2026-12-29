@@ -247,3 +247,10 @@ h6 {
     cursor: pointer;
     color: #5A5377;
 }
+
+#profileBody {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}

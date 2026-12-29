@@ -4,7 +4,6 @@ import { doc, getDoc, getDocs, increment, collection, query, orderBy } from 'htt
 const profileBody = document.getElementById("profileBody");
 
 export const setupProfile = async (auth, db, uid) => {
-    console.log("setupProfile running");
     var html = ``;
     if (uid == null) {
         html = `
@@ -39,7 +38,6 @@ export const setupProfile = async (auth, db, uid) => {
     profileBody.innerHTML = html;
 
     const logout = document.getElementById("logout");
-    console.log("new: " + logout);
     if (logout != null) {
         logout.addEventListener('click', (e) => {
             e.preventDefault();
