@@ -1,5 +1,5 @@
-const staticCacheName = 'site-static-v42';
-const dynamicCacheName = 'site-dynamic-v42';
+const staticCacheName = 'site-static-v57';
+const dynamicCacheName = 'site-dynamic-v57';
 const assets = [
     './',
     './index.html',
