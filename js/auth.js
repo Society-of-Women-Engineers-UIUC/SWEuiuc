@@ -1,5 +1,5 @@
 // Import the functions you need from the SDKs you need
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
 import { 
     collection, getDocs, doc, setDoc, query, orderBy
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
@@ -119,6 +119,25 @@ if (login != null) {
     })
 }
 
+const reset = document.getElementById("reset");
+if (reset != null) {
+    reset.addEventListener("click", function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value;
+
+    sendPasswordResetEmail(auth, email)
+        .then(() => {
+            window.location.href = "../index.html";
+            alert("If an account exists with that email a password reset email has been sent");
+        })
+        .catch((error) => {
+            const errorCode = error.code;
+            const errorMessage = error.message;
+            alert(errorMessage);
+        });
+    })
+}
 // listen for auth status changes
 auth.onAuthStateChanged(user => {
     if (user) {
@@ -134,7 +153,6 @@ auth.onAuthStateChanged(user => {
         } else if (document.getElementById('profileBody')) {
             console.log("Setting up profile");
             setupProfile(auth, db, user.uid);
-            logout = document.getElementById("logout");
         }
         uid = user.uid;
     } else {
